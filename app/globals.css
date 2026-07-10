@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --font-arabic: "Tajawal", "Cairo";
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 72% 10%, rgba(66, 214, 107, 0.16), transparent 30%),
+    radial-gradient(circle at 20% 0%, rgba(32, 116, 255, 0.1), transparent 34%),
+    linear-gradient(135deg, #02050a 0%, #07111f 52%, #020711 100%);
+  color: #f8fafc;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(66, 214, 107, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(66, 214, 107, 0.05) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+  opacity: 0.55;
+}
+
+::selection {
+  background: rgba(66, 214, 107, 0.35);
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.06] shadow-panel backdrop-blur-xl;
+  }
+
+  .neon-border {
+    box-shadow: inset 0 0 0 1px rgba(66, 214, 107, 0.45), 0 0 34px rgba(66, 214, 107, 0.18);
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-neon px-5 py-3 text-sm font-bold text-ink shadow-glow transition hover:-translate-y-0.5 hover:bg-mint;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/[0.04] px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:border-neon/60 hover:text-mint;
+  }
+
+  .field {
+    @apply rounded-lg border border-white/10 bg-black/30 px-4 py-3 text-white outline-none transition placeholder:text-white/35 focus:border-neon;
+  }
+}
+
+.candles {
+  background-image:
+    linear-gradient(90deg, transparent 0 12px, rgba(66, 214, 107, 0.5) 12px 15px, transparent 15px 34px),
+    linear-gradient(90deg, transparent 0 38px, rgba(255, 90, 102, 0.42) 38px 41px, transparent 41px 72px);
+  background-size: 96px 160px;
+}
