@@ -1,5 +1,6 @@
 .next/
 node_modules/
+.tools/
 out/
 dist/
 build/
@@ -14,5 +15,6 @@ yarn-error.log*
 pnpm-debug.log*
 
 *.tsbuildinfo
+dev-server*.log
 .DS_Store
 Thumbs.db

@@ -83,15 +83,42 @@ export function HomeExperience({
           transition={{ duration: 0.9, ease: "easeOut" }}
           className="relative z-10 min-h-[420px] lg:min-h-[560px]"
         >
-          <div className="absolute inset-0 rounded-full bg-neon/10 blur-3xl" />
-          <Image
-            src="/images/tribed-hero.png"
-            alt="واجهة تداول TRIBED.io مع لابتوب وهاتف وروبوت"
-            width={980}
-            height={720}
-            priority
-            className="relative mx-auto w-full max-w-[760px] animate-float object-contain drop-shadow-[0_30px_80px_rgba(66,214,107,0.18)]"
-          />
+          <div className="hero-stage">
+            <div className="hero-chart-backdrop" aria-hidden="true">
+              <svg className="hero-sparkline" viewBox="0 0 760 360" preserveAspectRatio="none">
+                <path d="M0 250 C90 210 120 245 185 188 S315 132 380 170 S500 230 565 120 S680 92 760 58" />
+              </svg>
+              {Array.from({ length: 24 }).map((_, index) => (
+                <span
+                  key={index}
+                  className={cn("hero-candle", index % 4 === 0 && "is-red")}
+                  style={{
+                    right: `${index * 4.6 - 4}%`,
+                    top: `${20 + ((index * 17) % 46)}%`,
+                    height: `${34 + ((index * 19) % 96)}px`,
+                    animationDelay: `${index * -0.38}s`
+                  }}
+                />
+              ))}
+            </div>
+            <div className="absolute inset-0 rounded-full bg-neon/10 blur-3xl" />
+            <Image
+              src="/images/tribed-hero.png"
+              alt="واجهة تداول TRIBED.io مع لابتوب وهاتف"
+              width={980}
+              height={720}
+              priority
+              className="hero-device-cutout relative mx-auto w-full max-w-[760px] object-contain"
+            />
+            <Image
+              src="/images/tribed-robot.png"
+              alt="روبوت TRIBED.io"
+              width={360}
+              height={360}
+              priority
+              className="hero-robot-float"
+            />
+          </div>
         </motion.div>
       </section>
 
