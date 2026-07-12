@@ -1,9 +1,10 @@
 import { AppShell } from "@/components/dashboard/AppShell";
 import { getTradingAccounts } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
 
 export default async function AccountsPage() {
-  const userId = process.env.TRIBED_DEMO_USER_ID ?? "00000000-0000-0000-0000-000000000001";
-  const accounts = await getTradingAccounts(userId);
+  const user = await requireUser();
+  const accounts = await getTradingAccounts(user.id);
   return (
     <AppShell title="حساباتي">
       <section className="glass rounded-xl p-6">

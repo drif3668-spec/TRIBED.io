@@ -1,11 +1,12 @@
 import { AppShell } from "@/components/dashboard/AppShell";
 import { getStrategies, getTradingAccounts } from "@/lib/db";
 import { requestStrategyLink } from "@/lib/actions";
+import { requireUser } from "@/lib/auth";
 import { riskLabel } from "@/lib/utils";
 
 export default async function ClientStrategiesPage() {
-  const userId = process.env.TRIBED_DEMO_USER_ID ?? "00000000-0000-0000-0000-000000000001";
-  const [strategies, accounts] = await Promise.all([getStrategies(), getTradingAccounts(userId)]);
+  const user = await requireUser();
+  const [strategies, accounts] = await Promise.all([getStrategies(), getTradingAccounts(user.id)]);
 
   return (
     <AppShell title="الاستراتيجيات">

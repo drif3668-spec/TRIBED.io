@@ -2,11 +2,12 @@ import { Activity, BarChart3, CircleDollarSign, Gauge, TrendingDown, TrendingUp 
 import { AppShell } from "@/components/dashboard/AppShell";
 import { StatCard } from "@/components/dashboard/StatCard";
 import { getClientDashboardSummary } from "@/lib/db";
+import { requireUser } from "@/lib/auth";
 import { formatMoney } from "@/lib/utils";
 
 export default async function DashboardPage() {
-  const userId = process.env.TRIBED_DEMO_USER_ID ?? "00000000-0000-0000-0000-000000000001";
-  const summary = await getClientDashboardSummary(userId);
+  const user = await requireUser();
+  const summary = await getClientDashboardSummary(user.id);
   const maxBar = Math.max(...summary.bars, 1);
 
   return (

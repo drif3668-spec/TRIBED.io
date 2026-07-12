@@ -21,3 +21,13 @@ export function maskAccountId(accountId: string) {
   if (accountId.length <= 4) return "****";
   return `${"*".repeat(Math.max(4, accountId.length - 4))}${accountId.slice(-4)}`;
 }
+
+export function formatDateTime(value: string | Date) {
+  const date = typeof value === "string" ? new Date(value) : value;
+  return new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium", timeStyle: "short" }).format(date);
+}
+
+export function formatDate(value: string | Date) {
+  const date = typeof value === "string" ? new Date(value) : value;
+  return new Intl.DateTimeFormat("ar-EG", { dateStyle: "medium" }).format(date);
+}

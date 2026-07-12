@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Menu, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { AppUser } from "@/lib/types";
 
 const links = [
   ["الرئيسية", "#home"],
@@ -16,7 +17,8 @@ const links = [
   ["تواصل معنا", "#contact"]
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ user }: { user?: AppUser | null }) {
+  const dashboardHref = user?.role === "admin" ? "/admin" : "/dashboard";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -58,8 +60,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <Link className="btn-ghost px-4 py-2" href="/login">تسجيل دخول</Link>
-          <Link className="btn-primary px-4 py-2" href="/register">إنشاء حساب</Link>
+          {user ? (
+            <Link className="btn-primary px-4 py-2" href={dashboardHref}>{user.role === "admin" ? "لوحة الأدمن" : "لوحة التحكم"}</Link>
+          ) : (
+            <>
+              <Link className="btn-ghost px-4 py-2" href="/login">تسجيل دخول</Link>
+              <Link className="btn-primary px-4 py-2" href="/register">إنشاء حساب</Link>
+            </>
+          )}
         </div>
 
         <button className="btn-ghost px-3 py-2 lg:hidden" onClick={() => setOpen((value) => !value)} aria-label="فتح القائمة">
@@ -76,8 +84,14 @@ export function SiteHeader() {
               </a>
             ))}
             <div className="grid grid-cols-2 gap-2 pt-2">
-              <Link className="btn-ghost py-2" href="/login">دخول</Link>
-              <Link className="btn-primary py-2" href="/register">حساب</Link>
+              {user ? (
+                <Link className="btn-primary col-span-2 py-2" href={dashboardHref}>{user.role === "admin" ? "لوحة الأدمن" : "لوحة التحكم"}</Link>
+              ) : (
+                <>
+                  <Link className="btn-ghost py-2" href="/login">دخول</Link>
+                  <Link className="btn-primary py-2" href="/register">حساب</Link>
+                </>
+              )}
             </div>
           </div>
         </div>
